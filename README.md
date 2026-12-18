@@ -83,7 +83,7 @@ Check pod events and logs with kubectl describe pod and kubectl logs in the book
 
 ## Evidence
 
-See evidence/ for collected command output and screenshots/ for any captured desktop screenshots. ASSESSMENT_STATUS.md records verification and remaining gaps.
+See evidence/ for collected command output and screenshots/ for fullscreen captures. ASSESSMENT_STATUS.md records verification and remaining gaps.
 
 ## Cleanup
 
@@ -98,8 +98,40 @@ kubectl delete clusterrole bookstore-monitoring
 
 ## Verification evidence
 
-Actual query results and target health are in evidence/monitoring.txt. The application test and stored order are recorded in evidence/application.txt and evidence/orders.txt. The desktop capture helper lost its browser window, so no fullscreen screenshots are included. See ASSESSMENT_STATUS.md for submission status.
+Actual query results and target health are in evidence/monitoring.txt. The application test and stored order are recorded in evidence/application.txt and evidence/orders.txt. Fullscreen screenshots are included in screenshots/. See ASSESSMENT_STATUS.md for submission status.
 
 During the alert demonstration, requests with an invalid numeric price were sent to the book creation endpoint. PostgreSQL rejected them, producing HTTP 500 responses without inserting records. Stop the traffic generator after observing the evaluation. The normal catalogue and order endpoints remain available.
 
 The controlled traffic was stopped after Grafana reported Firing. The alert uses a five-minute rate window, so the state may take several minutes to clear.
+
+## Screenshot index
+
+The Q1 build, push and Kubernetes captures show real command outputs displayed fullscreen in Chrome. The original outputs are in evidence/command-outputs/. The application and Q2 captures show live browser pages. Captures were saved at 1536 × 864 and encoded as PNG without cropping.
+
+### Q1
+- [01_frontend_build](screenshots/q1/01_frontend_build.png)
+- [02_backend_build](screenshots/q1/02_backend_build.png)
+- [03_docker_push](screenshots/q1/03_docker_push.png)
+- [04_kubernetes_nodes](screenshots/q1/04_kubernetes_nodes.png)
+- [05_namespace](screenshots/q1/05_namespace.png)
+- [06_pods_running](screenshots/q1/06_pods_running.png)
+- [07_services](screenshots/q1/07_services.png)
+- [08_pvc_bound](screenshots/q1/08_pvc_bound.png)
+- [09_configmap](screenshots/q1/09_configmap.png)
+- [10_deployments](screenshots/q1/10_deployments.png)
+- [11_bookstore_home](screenshots/q1/11_bookstore_home.png)
+- [12_book_catalogue](screenshots/q1/12_book_catalogue.png)
+- [13_demo_order](screenshots/q1/13_demo_order.png)
+
+### Q2
+
+- [01_metrics_endpoint](screenshots/q2/01_metrics_endpoint.png)
+- [02_prometheus_targets](screenshots/q2/02_prometheus_targets.png)
+- [03_promql_request_rate](screenshots/q2/03_promql_request_rate.png)
+- [04_promql_status_codes](screenshots/q2/04_promql_status_codes.png)
+- [05_promql_cpu](screenshots/q2/05_promql_cpu.png)
+- [06_grafana_dashboard](screenshots/q2/06_grafana_dashboard.png)
+- [07_grafana_alert_rule](screenshots/q2/07_grafana_alert_rule.png)
+- [08_alert_evaluation](screenshots/q2/08_alert_evaluation.png)
+- [09_alert_pending](screenshots/q2/09_alert_pending.png)
+- [10_http_request_metrics](screenshots/q2/10_http_request_metrics.png)
